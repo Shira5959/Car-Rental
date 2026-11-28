@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="BLL/BLL.csproj" Id="fa64c394-d0c3-4f46-bfb4-b97a4e367b34" />
+  <Project Path="DAL/DAL.csproj" Id="21122704-7e7b-4d5b-88e3-be5e85fa5da6" />
+  <Project Path="Entities/Entities.csproj" Id="6dee041a-0935-4b47-8d50-908811d2ec49" />
+  <Project Path="myProject/myProject.csproj" />
+  <Project Path="MyProjectWebApi/MyProjectWebApi.csproj" Id="e9b7626a-720a-4f4e-8751-c68053bc5a9c" />
+</Solution>
