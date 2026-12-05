@@ -1,4 +1,5 @@
 ﻿using Entities;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,12 +10,12 @@ namespace DAL
 {
     public class CustomerDAL
     {
-        public List<Customer> GetAll()
+        public List<Customer>? GetAll()
         {
             try
             {
                 using CarRentalContext ctx = new();
-                return ctx.Customers.ToList();
+                return ctx.Customers.Include(c => c.Rentals).ToList();
             }
             catch
             {
@@ -22,12 +23,12 @@ namespace DAL
             }
         }
 
-        public Customer GetById(int id)
+        public Customer? GetById(int id)
         {
             try
             {
                 using CarRentalContext ctx = new();
-                return ctx.Customers.Find(id);
+                return ctx.Customers.Include(c => c.Rentals).FirstOrDefault(c => c.CustomerId == id);
             }
             catch
             {
@@ -55,7 +56,7 @@ namespace DAL
             try
             {
                 using CarRentalContext ctx = new();
-                Customer customer = ctx.Customers.Find(id);
+                Customer? customer = ctx.Customers.Find(id);
                 if (customer == null)
                     return false;
 
@@ -80,7 +81,7 @@ namespace DAL
             try
             {
                 using CarRentalContext ctx = new();
-                Customer customer = ctx.Customers.Find(id);
+                Customer? customer = ctx.Customers.Find(id);
                 if (customer == null)
                     return false;
 

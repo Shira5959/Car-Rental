@@ -11,10 +11,10 @@ namespace DAL
 {
     public class CarRentalContext : DbContext
     {
-        public DbSet<Customer> Customers { get; set; }
-        public DbSet<CarType> CarTypes { get; set; }
-        public DbSet<Car> Cars { get; set; }
-        public DbSet<Rental> Rentals { get; set; }
+        public DbSet<Customer> Customers { get; set; } = null!;
+        public DbSet<CarType> CarTypes { get; set; } = null!;
+        public DbSet<Car> Cars { get; set; } = null!;
+        public DbSet<Rental> Rentals { get; set; } = null!;
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {

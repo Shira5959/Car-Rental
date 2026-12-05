@@ -1,0 +1,121 @@
+﻿<Window x:Class="CustomerWPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="רשימת לקוחות" Height="600" Width="1050"
+        FlowDirection="RightToLeft"
+        WindowStartupLocation="CenterScreen"
+        Background="#EEF2F8" FontFamily="Segoe UI">
+
+    <Window.Resources>
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#64748B"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="16,14"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+        </Style>
+
+        <Style TargetType="DataGridRow">
+            <Setter Property="Background" Value="White"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#F1F5FF"/>
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#E0E7FF"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="DataGridCell">
+            <Setter Property="Foreground" Value="#1E293B"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="DataGridCell">
+                        <Border Padding="16,0" Background="Transparent">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="170"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#1E3A8A" Offset="0"/>
+                    <GradientStop Color="#4F46E5" Offset="0.6"/>
+                    <GradientStop Color="#3B82F6" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+
+            <StackPanel Orientation="Horizontal" Margin="40,30,40,0" VerticalAlignment="Top">
+                <Border Width="56" Height="56" CornerRadius="28" Background="#33FFFFFF">
+                    <TextBlock Text="&#xE804;" FontFamily="Segoe MDL2 Assets" FontSize="26"
+                               Foreground="White"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <StackPanel Margin="16,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="רשימת לקוחות" FontSize="28" FontWeight="Bold" Foreground="White"/>
+                    <TextBlock x:Name="txtCount" FontSize="14" Foreground="#C7D2FE" Margin="0,2,0,0"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="1" Margin="30,-60,30,30"
+                Background="White" CornerRadius="16">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="30" ShadowDepth="4" Opacity="0.12" Color="#1E3A8A"/>
+            </Border.Effect>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="כל הלקוחות"
+                           FontSize="18" FontWeight="SemiBold" Foreground="#1E293B"
+                           Margin="28,22,28,8"/>
+
+                <DataGrid x:Name="dgCustomers" Grid.Row="1" Margin="12,0,12,12"
+                          AutoGenerateColumns="False" IsReadOnly="True"
+                          HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                          HorizontalGridLinesBrush="#F1F5F9"
+                          BorderThickness="0" Background="Transparent"
+                          RowHeight="48" FontSize="14" ColumnWidth="*"
+                          SelectionMode="Single" CanUserResizeRows="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="מספר" Binding="{Binding CustomerId}" Width="70"/>
+                        <DataGridTextColumn Header="שם פרטי" Binding="{Binding FirstName}" FontWeight="SemiBold"/>
+                        <DataGridTextColumn Header="שם משפחה" Binding="{Binding LastName}" FontWeight="SemiBold"/>
+                        <DataGridTextColumn Header="תעודת זהות" Binding="{Binding IdNumber}"/>
+                        <DataGridTextColumn Header="טלפון" Binding="{Binding PhoneNumber}"/>
+                        <DataGridTextColumn Header="אימייל" Binding="{Binding Email}" Width="1.5*"/>
+                        <DataGridTextColumn Header="מספר רישיון" Binding="{Binding LicenseNumber}"/>
+                        <DataGridTemplateColumn Header="השכרות" Width="100">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Border Background="#DBEAFE" CornerRadius="10"
+                                            Padding="12,3" HorizontalAlignment="Left">
+                                        <TextBlock Text="{Binding RentalsCount}"
+                                                   Foreground="#1D4ED8" FontWeight="SemiBold"/>
+                                    </Border>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

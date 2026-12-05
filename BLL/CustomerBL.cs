@@ -1,4 +1,8 @@
-﻿using Entities;
+﻿using AutoMapper;
+using BLL.MappingProfiles;
+using DTO;
+using Entities;
+using Microsoft.Extensions.Logging.Abstractions;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,23 +13,62 @@ namespace BLL
 {
     public class CustomerBL
     {
-        public IEnumerable<Customer> GetAllCustomers()
+        public IEnumerable<CustomerDTO> GetAllCustomers()
         {
-            return new DAL.CustomerDAL().GetAll();
+            List<Customer>? entitiesList = new DAL.CustomerDAL().GetAll();
+            if (entitiesList == null)
+                return new List<CustomerDTO>();
+
+            var config = new MapperConfiguration(cfg =>
+            {
+                cfg.AddProfile<CustomerMappingProfile>();
+            }, NullLoggerFactory.Instance);
+
+            IMapper mapper = config.CreateMapper();
+
+            var DTOs = entitiesList.Select(a => mapper.Map<CustomerDTO>(a));
+            return DTOs;
         }
 
-        public Customer GetCustomerById(int id)
+        public CustomerDTO? GetCustomerById(int id)
         {
-            return new DAL.CustomerDAL().GetById(id);
+            Customer? customer = new DAL.CustomerDAL().GetById(id);
+            if (customer == null)
+                return null;
+
+            var config = new MapperConfiguration(cfg =>
+            {
+                cfg.AddProfile<CustomerMappingProfile>();
+            }, NullLoggerFactory.Instance);
+
+            IMapper mapper = config.CreateMapper();
+
+            return mapper.Map<CustomerDTO>(customer);
         }
 
-        public bool AddCustomer(Customer customer)
+        public bool AddCustomer(CustomerDTO dto)
         {
+            var config = new MapperConfiguration(cfg =>
+            {
+                cfg.AddProfile<CustomerMappingProfile>();
+            }, NullLoggerFactory.Instance);
+
+            IMapper mapper = config.CreateMapper();
+
+            Customer customer = mapper.Map<Customer>(dto);
             return new DAL.CustomerDAL().AddCustomer(customer);
         }
 
-        public bool UpdateCustomer(int id, Customer customer)
+        public bool UpdateCustomer(int id, CustomerDTO dto)
         {
+            var config = new MapperConfiguration(cfg =>
+            {
+                cfg.AddProfile<CustomerMappingProfile>();
+            }, NullLoggerFactory.Instance);
+
+            IMapper mapper = config.CreateMapper();
+
+            Customer customer = mapper.Map<Customer>(dto);
             return new DAL.CustomerDAL().UpdateCustomer(id, customer);
         }
 

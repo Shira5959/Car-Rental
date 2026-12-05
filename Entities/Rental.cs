@@ -13,9 +13,8 @@ namespace Entities
         public decimal TotalPrice { get; set; }
 
         public int CustomerId { get; set; }
-        public Customer Customer { get; set; }
-
+        public Customer? Customer { get; set; }
         public int CarId { get; set; }
-        public Car Car { get; set; }
+        public Car? Car { get; set; }
     }
 }
